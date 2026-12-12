@@ -38,10 +38,17 @@ Binary classification project estimating the probability that a loan applicant w
    python -m src.data_loader
    ```
 
-5. **Open the Day 1 notebook**:
+5. **Run Week 1 cleaning, stratified 70/15/15 split, and pipeline verification**:
    ```powershell
-   jupyter notebook notebooks/01_day1_setup_and_load.ipynb
+   python -m src.cleaning
+   python -m src.features
    ```
+
+6. **Week 1 Notebooks**:
+   - `notebooks/01_day1_setup_and_load.ipynb` — Dataset loading, shape verification, and column dictionary
+   - `notebooks/02_day2_3_4_audit_split_clean.ipynb` — Missingness taxonomy (MCAR/MAR/Structural), anomaly fixes, 70/15/15 stratified split, and train-only cleaning
+   - `notebooks/03_day5_6_eda_and_stats.ipynb` — Imbalance analysis, KDEs, categorical default rates, correlations, Chi-Square (Cramér's V), and Mann-Whitney U (rank-biserial $r$)
+   - `notebooks/04_day7_features_and_pipeline.ipynb` — Domain feature engineering and leak-free `ColumnTransformer` (`RobustScaler`, `OneHotEncoder`, in-fold `TargetEncoder`)
 
 ## Work Distribution
 
