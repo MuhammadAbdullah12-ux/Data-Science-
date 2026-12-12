@@ -1,0 +1,26 @@
+# Ignore raw and processed datasets (never commit CSVs or archives)
+data/*
+!data/.gitkeep
+*.csv
+*.parquet
+*.zip
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and OS files
+.env
+.DS_Store
+Thumbs.db
