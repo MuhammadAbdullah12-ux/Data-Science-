@@ -48,6 +48,7 @@ Binary classification project estimating the probability that a loan applicant w
    ```powershell
    python -m src.evaluation
    python src/build_report.py
+   python src/build_word_report.py
    ```
 
 7. **Notebooks (Organized by Project Lifecycle Phase)**:
@@ -60,6 +61,7 @@ Binary classification project estimating the probability that a loan applicant w
 ## Deliverables
 
 - Consolidated PDF Report: `reports/Home_Credit_Default_Risk_Report.pdf`
+- Word Report (`.docx`): `reports/Home_Credit_Default_Risk_Report.docx`
 
 ## Team & Work Distribution
 
