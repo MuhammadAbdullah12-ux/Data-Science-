@@ -1,12 +1,12 @@
-"""Generate consolidated PDF report and Viva presentation slides from verified Phase 1-5 outputs."""
+"""Generate the consolidated PDF report from verified Phase 1-5 outputs."""
 
 from __future__ import annotations
 
 from pathlib import Path
 import pandas as pd
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
-from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import (
@@ -22,7 +22,6 @@ from reportlab.platypus import (
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 REPORTS_DIR = PROJECT_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
-SLIDES_DIR = PROJECT_ROOT / "slides"
 
 GITHUB_URL = "https://github.com/MuhammadAbdullah12-ux/Data-Science-"
 
@@ -85,7 +84,6 @@ def build_consolidated_pdf_report() -> Path:
     leaderboard_df = pd.read_csv(REPORTS_DIR / "phase5_leaderboard.csv")
     chi2_df = pd.read_csv(REPORTS_DIR / "phase2_chi_square_results.csv")
     mw_df = pd.read_csv(REPORTS_DIR / "phase2_mann_whitney_results.csv")
-    odds_df = pd.read_csv(REPORTS_DIR / "phase5_odds_ratios.csv")
     err_df = pd.read_csv(REPORTS_DIR / "phase5_error_analysis.csv")
     l2_df = pd.read_csv(REPORTS_DIR / "phase4_l2_tuning.csv")
 
@@ -106,10 +104,10 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("Leak-Free End-to-End Credit Risk Modeling & Explainability Report", subtitle_style))
     story.append(
         Paragraph(
-            f"<b>Team:</b> Muhammad Abdullah (23F-0509) &amp; Nirmal Muskan (23F-0787)<br/>"
-            f"<b>Course:</b> Data Science (Fall 2026) &nbsp;|&nbsp; <b>Instructors:</b> Dr. Rabia Maqsood, Mrs. Faryal Saud<br/>"
+            "<b>Team:</b> Muhammad Abdullah (23F-0509) &amp; Nirmal Muskan (23F-0787)<br/>"
+            "<b>Course:</b> Data Science (Fall 2026) &nbsp;|&nbsp; <b>Instructors:</b> Dr. Rabia Maqsood, Mrs. Faryal Saud<br/>"
             f"<b>GitHub Repository:</b> {GITHUB_URL}<br/>"
-            f"<b>Reproducibility Seed:</b> RANDOM_STATE = 42",
+            "<b>Reproducibility Seed:</b> RANDOM_STATE = 42",
             ParagraphStyle("Meta", fontSize=9.5, alignment=TA_CENTER, leading=14, spaceAfter=16),
         )
     )
@@ -128,7 +126,7 @@ def build_consolidated_pdf_report() -> Path:
         ["Phase 3: Feature Engineering & ColumnTransformer", "Muhammad Abdullah\n(23F-0509)", "Nirmal Muskan\n(23F-0787)", "src/features.py, notebook 03"],
         ["Phase 4: OLS Diagnostic, Logistic Suite & Trees", "Nirmal Muskan / Muhammad Abdullah", "Muhammad Abdullah / Nirmal Muskan", "src/modeling.py, notebook 04"],
         ["Phase 5: Thresholds, Odds Ratios & Error Analysis", "Nirmal Muskan\n(23F-0787)", "Muhammad Abdullah\n(23F-0509)", "src/evaluation.py, notebook 05"],
-        ["Phase 6: Final Report, README & Viva Slides", "Both", "Both", "README.md, PDF Report, slides/"],
+        ["Phase 6: Consolidated PDF Report & Documentation", "Both", "Both", "README.md, reports/Home_Credit_Default_Risk_Report.pdf"],
     ]
     story.append(_styled_table(work_rows, col_widths=[5.0 * cm, 3.0 * cm, 3.0 * cm, 6.3 * cm], font_size=8.0))
     story.append(PageBreak())
@@ -291,104 +289,6 @@ def build_consolidated_pdf_report() -> Path:
     return out_path
 
 
-def build_viva_slides_pdf() -> Path:
-    """Build slides/Home_Credit_Viva_Slides.pdf (16:9 presentation deck)."""
-    SLIDES_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = SLIDES_DIR / "Home_Credit_Viva_Slides.pdf"
-
-    page_size = (29.7 * cm, 16.7 * cm)  # 16:9 widescreen
-    doc = SimpleDocTemplate(
-        str(out_path), pagesize=page_size, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.4 * cm, bottomMargin=1.2 * cm
-    )
-
-    leaderboard_df = pd.read_csv(REPORTS_DIR / "phase5_leaderboard.csv")
-    best_row = leaderboard_df.iloc[0]
-
-    s_title = ParagraphStyle("SlideTitle", fontName="Helvetica-Bold", fontSize=22, textColor=colors.HexColor("#1b365d"), spaceAfter=10)
-    s_sub = ParagraphStyle("SlideSub", fontName="Helvetica", fontSize=13, textColor=colors.HexColor("#475569"), spaceAfter=12)
-    s_body = ParagraphStyle("SlideBody", fontName="Helvetica", fontSize=12.5, leading=18, spaceAfter=8)
-
-    story: list = []
-
-    # Slide 1: Title
-    story.append(Spacer(1, 2.2 * cm))
-    story.append(Paragraph("Home Credit Default Risk: End-to-End Credit Scoring", ParagraphStyle("Hero", fontName="Helvetica-Bold", fontSize=28, alignment=TA_CENTER, textColor=colors.HexColor("#1b365d"), spaceAfter=14)))
-    story.append(Paragraph("Muhammad Abdullah (23F-0509) &amp; Nirmal Muskan (23F-0787) | Data Science Fall 2026", ParagraphStyle("HeroSub", fontName="Helvetica", fontSize=13, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=6)))
-    story.append(Paragraph(f"GitHub: {GITHUB_URL}", ParagraphStyle("HeroUrl", fontName="Helvetica", fontSize=11, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=18)))
-    story.append(_styled_table([
-        ["Muhammad Abdullah (23F-0509) — Lead", "Nirmal Muskan (23F-0787) — Lead", "Joint"],
-        ["Phase 1 (Cleaning & Split); Phase 3 (Feature Pipeline); Phase 4 (Tree Ensembles)", "Phase 2 (EDA & Stats); Phase 4 (OLS & Logistic Suite); Phase 5 (Evaluation & Explainability)", "Phase 6 (Report, README & Viva)"],
-    ], col_widths=[8.8 * cm, 9.2 * cm, 7.5 * cm], font_size=10))
-    story.append(PageBreak())
-
-    # Slide 2: Problem & Imbalance
-    story.append(Paragraph("1. Problem Statement & Severe Class Imbalance", s_title))
-    story.append(Paragraph("• Goal: Predict payment difficulties (<b>TARGET = 1</b>: 8.07%) vs. on-time repayment (<b>TARGET = 0</b>: 91.93%).", s_body))
-    story.append(Paragraph("• Why Accuracy Fails: Predicting 0 for everyone gets <b>91.93% accuracy</b> but catches <b>0%</b> of defaults (ROC-AUC = 0.50).", s_body))
-    story.append(Paragraph("• Evaluation Metrics: ROC-AUC (primary), Precision/Recall/F1 at 0.50 & tuned thresholds, Log-Loss & Brier Score.", s_body))
-    _add_figure(story, FIGURES_DIR / "phase2_target_imbalance.png", "Target imbalance across 215,257 training applications.", max_width_cm=14.0, max_height_cm=6.8)
-    story.append(PageBreak())
-
-    # Slide 3: Cleaning & Anti-Leakage
-    story.append(Paragraph("2. Phase 1: Data Audit, Anomalies & Anti-Leakage Split", s_title))
-    story.append(Paragraph("• Verified raw shapes: <b>307,511 x 122</b> (train) and <b>48,744 x 121</b> (test, unlabelled).", s_body))
-    story.append(Paragraph("• <b>DAYS_EMPLOYED = 365243</b> (55,374 rows) overlaps 100% with <b>ORGANIZATION_TYPE = XNA</b> (Pensioners/Unemployed) -> flagged via DAYS_EMPLOYED_ANOM and set to NaN.", s_body))
-    story.append(Paragraph("• <b>OWN_CAR_AGE</b> is 100% missing when FLAG_OWN_CAR == 'N' (Structural Null) -> imputed 0 for non-owners.", s_body))
-    story.append(Paragraph("• Stratified <b>70/15/15 split</b> (RANDOM_STATE=42) performed BEFORE fitting any imputer, 99.9th-pct cap (taming 117M income), scaler, or encoder.", s_body))
-    story.append(PageBreak())
-
-    # Slide 4: EDA & Statistical Tests
-    story.append(Paragraph("3. Phase 2: Key Risk Drivers (EDA & Effect Sizes)", s_title))
-    _add_figure(story, FIGURES_DIR / "phase2_continuous_kde_grid.png", "EXT_SOURCE_2/3, Age, and Years Employed strongly separate defaulters from safe borrowers.", max_width_cm=22.0, max_height_cm=10.5)
-    story.append(PageBreak())
-
-    # Slide 5: Feature Engineering & ColumnTransformer
-    story.append(Paragraph("4. Phase 3: Feature Engineering & Preprocessing Pipeline", s_title))
-    story.append(Paragraph("• Domain ratios: <b>CREDIT_INCOME_RATIO</b>, <b>ANNUITY_INCOME_RATIO</b>, <b>ANNUITY_CREDIT_RATIO</b>, <b>CREDIT_GOODS_RATIO</b>, <b>EMPLOYED_TO_AGE_RATIO</b>, <b>INCOME_PER_PERSON</b>, <b>EXT_SOURCE_MEAN</b>.", s_body))
-    story.append(Paragraph("• <b>ColumnTransformer:</b> SimpleImputer + <b>RobustScaler</b> (numerics), <b>OneHotEncoder</b> (low-card categoricals), and in-fold <b>TargetEncoder(cv=5)</b> (ORGANIZATION_TYPE & OCCUPATION_TYPE).", s_body))
-    story.append(Paragraph("• Output: <b>143</b> clean features with <b>0 NaNs</b> and <b>SK_ID_CURR</b> excluded.", s_body))
-    story.append(PageBreak())
-
-    # Slide 6: Why OLS Fails
-    story.append(Paragraph("5. Phase 4: Why OLS Linear Regression Fails", s_title))
-    _add_figure(story, FIGURES_DIR / "phase4_ols_diagnostics.png", "Out-of-range predictions (<0 or >1), heteroscedastic two-band residuals, and outlier sensitivity.", max_width_cm=23.0, max_height_cm=10.5)
-    story.append(PageBreak())
-
-    # Slide 7: Logistic Suite & Tree Ensembles
-    story.append(Paragraph("6. Phase 4: Logistic Regression Suite & Tree Models", s_title))
-    _add_figure(story, FIGURES_DIR / "phase4_l2_shrinkage_and_lasso.png", "L2 Ridge shrinks ||w||_2; L1 Lasso zeros redundant features; class_weight/RUS inflate Log-Loss.", max_width_cm=22.5, max_height_cm=10.0)
-    story.append(PageBreak())
-
-    # Slide 8: Final Leaderboard & Curves
-    story.append(Paragraph("7. Phase 5: Held-Out Test Leaderboard & Curves", s_title))
-    story.append(
-        Paragraph(
-            f"Winning Model: <b>{best_row['Model Name']}</b> | CV ROC-AUC = <b>{best_row['CV ROC-AUC Mean']:.4f} ± {best_row['CV ROC-AUC Std']:.4f}</b> | "
-            f"Test ROC-AUC = <b>{best_row['Test ROC-AUC']:.4f}</b> | Log-Loss = <b>{best_row['Log-Loss']:.4f}</b>",
-            s_sub,
-        )
-    )
-    _add_figure(story, FIGURES_DIR / "phase5_roc_pr_curves.png", "Test ROC and Precision-Recall curves across all model families.", max_width_cm=22.0, max_height_cm=9.5)
-    story.append(PageBreak())
-
-    # Slide 9: Odds Ratios & Error Analysis
-    story.append(Paragraph("8. Explainability: Odds Ratios & Error Analysis", s_title))
-    _add_figure(story, FIGURES_DIR / "phase5_odds_ratios.png", "Winning L2 Logistic Regression Odds Ratios (exp(beta)) and test error drivers.", max_width_cm=21.0, max_height_cm=9.8)
-    story.append(PageBreak())
-
-    # Slide 10: Takeaways & Viva Readiness
-    story.append(Paragraph("9. Key Takeaways & Anti-Leakage Checklist", s_title))
-    story.append(Paragraph("• All preprocessing, TargetEncoder, and RandomUnderSampler executed strictly inside CV/training folds.", s_body))
-    story.append(Paragraph("• LightGBM captured non-linear interactions (EXT_SOURCEs + repayment ratios) best while preserving calibrated probabilities.", s_body))
-    story.append(Paragraph("• Threshold tuning on validation trades false alarms (FP) against missed defaults (FN) based on bank cost tolerance.", s_body))
-    story.append(Paragraph("• Reproducible end-to-end from raw CSVs using RANDOM_STATE = 42.", s_body))
-
-    doc.build(story)
-    return out_path
-
-
 if __name__ == "__main__":
     rep = build_consolidated_pdf_report()
-    sld = build_viva_slides_pdf()
     print("Generated report:", rep)
-    print("Generated slides:", sld)

@@ -9,7 +9,7 @@ Binary classification project estimating the probability that a loan applicant w
 ├── notebooks/     # Exploratory and modelling notebooks
 ├── src/           # Reusable configuration, loading, cleaning, and pipeline code
 ├── reports/       # Generated figures, tables, and final PDF report
-├── slides/        # Viva presentation slides
+├── slides/        # Presentation assets
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -60,7 +60,6 @@ Binary classification project estimating the probability that a loan applicant w
 ## Deliverables
 
 - Consolidated PDF Report: `reports/Home_Credit_Default_Risk_Report.pdf`
-- Viva Presentation Slides: `slides/Home_Credit_Viva_Slides.pdf`
 
 ## Team & Work Distribution
 
@@ -75,7 +74,7 @@ Binary classification project estimating the probability that a loan applicant w
 | Linear and logistic models | Nirmal Muskan (`23F-0787`) | Muhammad Abdullah (`23F-0509`) |
 | Tree models | Muhammad Abdullah (`23F-0509`) | Nirmal Muskan (`23F-0787`) |
 | Evaluation and explainability | Nirmal Muskan (`23F-0787`) | Muhammad Abdullah (`23F-0509`) |
-| Report, README and slides | Both | Both |
+| Consolidated PDF report & README | Both | Both |
 
 ## Reproducibility
 
