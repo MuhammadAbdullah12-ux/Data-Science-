@@ -62,16 +62,19 @@ Binary classification project estimating the probability that a loan applicant w
 - Consolidated PDF Report: `reports/Home_Credit_Default_Risk_Report.pdf`
 - Viva Presentation Slides: `slides/Home_Credit_Viva_Slides.pdf`
 
-## Work Distribution
+## Team & Work Distribution
+
+- **Muhammad Abdullah (`23F-0509`)**
+- **Nirmal Muskan (`23F-0787`)**
 
 | Area | Lead | Reviewer |
 | --- | --- | --- |
-| Cleaning and split | Member A | Member B |
-| EDA and statistical tests | Member B | Member A |
-| Features and pipeline | Member A | Member B |
-| Linear and logistic models | Member B | Member A |
-| Tree models | Member A | Member B |
-| Evaluation and explainability | Member B | Member A |
+| Cleaning and split | Muhammad Abdullah (`23F-0509`) | Nirmal Muskan (`23F-0787`) |
+| EDA and statistical tests | Nirmal Muskan (`23F-0787`) | Muhammad Abdullah (`23F-0509`) |
+| Features and pipeline | Muhammad Abdullah (`23F-0509`) | Nirmal Muskan (`23F-0787`) |
+| Linear and logistic models | Nirmal Muskan (`23F-0787`) | Muhammad Abdullah (`23F-0509`) |
+| Tree models | Muhammad Abdullah (`23F-0509`) | Nirmal Muskan (`23F-0787`) |
+| Evaluation and explainability | Nirmal Muskan (`23F-0787`) | Muhammad Abdullah (`23F-0509`) |
 | Report, README and slides | Both | Both |
 
 ## Reproducibility

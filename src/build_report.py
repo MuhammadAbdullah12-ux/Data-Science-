@@ -106,6 +106,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("Leak-Free End-to-End Credit Risk Modeling & Explainability Report", subtitle_style))
     story.append(
         Paragraph(
+            f"<b>Team:</b> Muhammad Abdullah (23F-0509) &amp; Nirmal Muskan (23F-0787)<br/>"
             f"<b>Course:</b> Data Science (Fall 2026) &nbsp;|&nbsp; <b>Instructors:</b> Dr. Rabia Maqsood, Mrs. Faryal Saud<br/>"
             f"<b>GitHub Repository:</b> {GITHUB_URL}<br/>"
             f"<b>Reproducibility Seed:</b> RANDOM_STATE = 42",
@@ -122,14 +123,14 @@ def build_consolidated_pdf_report() -> Path:
     )
     work_rows = [
         ["Lifecycle Phase / Area", "Lead", "Reviewer", "Primary Deliverables"],
-        ["Phase 1: Data Acquisition, Cleaning & 70/15/15 Split", "Member A", "Member B", "src/data_loader.py, src/cleaning.py, notebook 01"],
-        ["Phase 2: EDA & Statistical Hypothesis Testing", "Member B", "Member A", "src/eda.py, notebook 02, Phase 2 charts & tests"],
-        ["Phase 3: Feature Engineering & ColumnTransformer", "Member A", "Member B", "src/features.py, notebook 03"],
-        ["Phase 4: OLS Diagnostic, Logistic Suite & Trees", "Member B / A", "Member A / B", "src/modeling.py, notebook 04"],
-        ["Phase 5: Thresholds, Odds Ratios & Error Analysis", "Member B", "Member A", "src/evaluation.py, notebook 05"],
+        ["Phase 1: Data Acquisition, Cleaning & 70/15/15 Split", "Muhammad Abdullah\n(23F-0509)", "Nirmal Muskan\n(23F-0787)", "src/data_loader.py, src/cleaning.py, notebook 01"],
+        ["Phase 2: EDA & Statistical Hypothesis Testing", "Nirmal Muskan\n(23F-0787)", "Muhammad Abdullah\n(23F-0509)", "src/eda.py, notebook 02, Phase 2 charts & tests"],
+        ["Phase 3: Feature Engineering & ColumnTransformer", "Muhammad Abdullah\n(23F-0509)", "Nirmal Muskan\n(23F-0787)", "src/features.py, notebook 03"],
+        ["Phase 4: OLS Diagnostic, Logistic Suite & Trees", "Nirmal Muskan / Muhammad Abdullah", "Muhammad Abdullah / Nirmal Muskan", "src/modeling.py, notebook 04"],
+        ["Phase 5: Thresholds, Odds Ratios & Error Analysis", "Nirmal Muskan\n(23F-0787)", "Muhammad Abdullah\n(23F-0509)", "src/evaluation.py, notebook 05"],
         ["Phase 6: Final Report, README & Viva Slides", "Both", "Both", "README.md, PDF Report, slides/"],
     ]
-    story.append(_styled_table(work_rows, col_widths=[5.5 * cm, 2.1 * cm, 2.1 * cm, 7.6 * cm], font_size=8.5))
+    story.append(_styled_table(work_rows, col_widths=[5.0 * cm, 3.0 * cm, 3.0 * cm, 6.3 * cm], font_size=8.0))
     story.append(PageBreak())
 
     # --- Section 1: Problem & Phase 1 ---
@@ -312,11 +313,12 @@ def build_viva_slides_pdf() -> Path:
     # Slide 1: Title
     story.append(Spacer(1, 2.2 * cm))
     story.append(Paragraph("Home Credit Default Risk: End-to-End Credit Scoring", ParagraphStyle("Hero", fontName="Helvetica-Bold", fontSize=28, alignment=TA_CENTER, textColor=colors.HexColor("#1b365d"), spaceAfter=14)))
-    story.append(Paragraph(f"Data Science Fall 2026 | GitHub: {GITHUB_URL}", ParagraphStyle("HeroSub", fontName="Helvetica", fontSize=13, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=20)))
+    story.append(Paragraph("Muhammad Abdullah (23F-0509) &amp; Nirmal Muskan (23F-0787) | Data Science Fall 2026", ParagraphStyle("HeroSub", fontName="Helvetica", fontSize=13, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=6)))
+    story.append(Paragraph(f"GitHub: {GITHUB_URL}", ParagraphStyle("HeroUrl", fontName="Helvetica", fontSize=11, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=18)))
     story.append(_styled_table([
-        ["Member A Lead", "Member B Lead", "Joint"],
-        ["Cleaning & 70/15/15 Split; Feature Pipeline; Tree Ensembles", "EDA & Stats; OLS & Logistic Suite; Thresholds & Error Analysis", "Report, README & Viva"],
-    ], col_widths=[8.5 * cm, 9.0 * cm, 8.0 * cm], font_size=10))
+        ["Muhammad Abdullah (23F-0509) — Lead", "Nirmal Muskan (23F-0787) — Lead", "Joint"],
+        ["Phase 1 (Cleaning & Split); Phase 3 (Feature Pipeline); Phase 4 (Tree Ensembles)", "Phase 2 (EDA & Stats); Phase 4 (OLS & Logistic Suite); Phase 5 (Evaluation & Explainability)", "Phase 6 (Report, README & Viva)"],
+    ], col_widths=[8.8 * cm, 9.2 * cm, 7.5 * cm], font_size=10))
     story.append(PageBreak())
 
     # Slide 2: Problem & Imbalance
