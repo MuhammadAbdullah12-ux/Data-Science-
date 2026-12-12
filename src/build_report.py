@@ -1,4 +1,4 @@
-"""Generate consolidated PDF report and Viva presentation slides from verified Week 1-2 outputs."""
+"""Generate consolidated PDF report and Viva presentation slides from verified Phase 1-5 outputs."""
 
 from __future__ import annotations
 
@@ -82,12 +82,12 @@ def build_consolidated_pdf_report() -> Path:
     title_style = ParagraphStyle("TitleCustom", fontName="Helvetica-Bold", fontSize=22, alignment=TA_CENTER, textColor=colors.HexColor("#1b365d"), spaceAfter=8)
     subtitle_style = ParagraphStyle("SubCustom", fontName="Helvetica", fontSize=11, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=14)
 
-    leaderboard_df = pd.read_csv(REPORTS_DIR / "week2_leaderboard.csv")
-    chi2_df = pd.read_csv(REPORTS_DIR / "day6_chi_square_results.csv")
-    mw_df = pd.read_csv(REPORTS_DIR / "day6_mann_whitney_results.csv")
-    odds_df = pd.read_csv(REPORTS_DIR / "day11_odds_ratios.csv")
-    err_df = pd.read_csv(REPORTS_DIR / "day11_error_analysis.csv")
-    l2_df = pd.read_csv(REPORTS_DIR / "day9_l2_tuning.csv")
+    leaderboard_df = pd.read_csv(REPORTS_DIR / "phase5_leaderboard.csv")
+    chi2_df = pd.read_csv(REPORTS_DIR / "phase2_chi_square_results.csv")
+    mw_df = pd.read_csv(REPORTS_DIR / "phase2_mann_whitney_results.csv")
+    odds_df = pd.read_csv(REPORTS_DIR / "phase5_odds_ratios.csv")
+    err_df = pd.read_csv(REPORTS_DIR / "phase5_error_analysis.csv")
+    l2_df = pd.read_csv(REPORTS_DIR / "phase4_l2_tuning.csv")
 
     doc = SimpleDocTemplate(
         str(out_path),
@@ -100,7 +100,8 @@ def build_consolidated_pdf_report() -> Path:
     story: list = []
 
     # --- Cover & Work Distribution Page ---
-    story.append(Spacer(1, 1.2 * cm))
+    story.append(Spacer(1, 0.8 * cm))
+    story.append(Paragraph("National University of Computer & Emerging Sciences — Department of Software Engineering", ParagraphStyle("Univ", fontName="Helvetica-Bold", fontSize=11, alignment=TA_CENTER, textColor=colors.HexColor("#475569"), spaceAfter=10)))
     story.append(Paragraph("Home Credit Default Risk", title_style))
     story.append(Paragraph("Leak-Free End-to-End Credit Risk Modeling & Explainability Report", subtitle_style))
     story.append(
@@ -121,13 +122,12 @@ def build_consolidated_pdf_report() -> Path:
     )
     work_rows = [
         ["Lifecycle Phase / Area", "Lead", "Reviewer", "Primary Deliverables"],
-        ["Data Acquisition, Cleaning & 70/15/15 Split", "Member A", "Member B", "src/data_loader.py, src/cleaning.py, notebooks 01-02"],
-        ["EDA & Statistical Hypothesis Testing", "Member B", "Member A", "src/eda.py, notebook 03, Day 5-6 charts & tests"],
-        ["Feature Engineering & ColumnTransformer", "Member A", "Member B", "src/features.py, notebook 04"],
-        ["OLS Diagnostic & Logistic Regression Suite", "Member B", "Member A", "src/modeling.py, notebooks 05-06"],
-        ["Tree Ensembles & LightGBM", "Member A", "Member B", "src/modeling.py, notebook 07"],
-        ["Threshold Tuning, Odds Ratios & Error Analysis", "Member B", "Member A", "src/evaluation.py, notebook 08"],
-        ["Final Report, README & Viva Slides", "Both", "Both", "README.md, PDF Report, slides/"],
+        ["Phase 1: Data Acquisition, Cleaning & 70/15/15 Split", "Member A", "Member B", "src/data_loader.py, src/cleaning.py, notebook 01"],
+        ["Phase 2: EDA & Statistical Hypothesis Testing", "Member B", "Member A", "src/eda.py, notebook 02, Phase 2 charts & tests"],
+        ["Phase 3: Feature Engineering & ColumnTransformer", "Member A", "Member B", "src/features.py, notebook 03"],
+        ["Phase 4: OLS Diagnostic, Logistic Suite & Trees", "Member B / A", "Member A / B", "src/modeling.py, notebook 04"],
+        ["Phase 5: Thresholds, Odds Ratios & Error Analysis", "Member B", "Member A", "src/evaluation.py, notebook 05"],
+        ["Phase 6: Final Report, README & Viva Slides", "Both", "Both", "README.md, PDF Report, slides/"],
     ]
     story.append(_styled_table(work_rows, col_widths=[5.5 * cm, 2.1 * cm, 2.1 * cm, 7.6 * cm], font_size=8.5))
     story.append(PageBreak())
@@ -172,12 +172,12 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("2. Phase 2: Exploratory Data Analysis & Statistical Testing", h1))
     _add_figure(
         story,
-        FIGURES_DIR / "day5_continuous_kde_grid.png",
+        FIGURES_DIR / "phase2_continuous_kde_grid.png",
         "Figure 1: KDE risk profiles on training split — lower EXT_SOURCE_2/3, younger age, and shorter employment tenure shift toward default.",
     )
     _add_figure(
         story,
-        FIGURES_DIR / "day5_categorical_default_rates.png",
+        FIGURES_DIR / "phase2_categorical_default_rates.png",
         "Figure 2: Categorical default rates with sample counts — highlights high-risk occupations/income types while flagging tiny-n noise.",
     )
     story.append(PageBreak())
@@ -185,7 +185,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("2.1 Correlation & Hypothesis Tests (Effect Sizes Reported)", h2))
     _add_figure(
         story,
-        FIGURES_DIR / "day6_correlation_heatmap.png",
+        FIGURES_DIR / "phase2_correlation_heatmap.png",
         "Figure 3: Correlation heatmap of TARGET and top associated numeric predictors (AMT_CREDIT and AMT_GOODS_PRICE exhibit high collinearity).",
         max_height_cm=8.0,
     )
@@ -218,7 +218,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("4. Phase 4: OLS Diagnostic, Logistic Suite & Tree Ensembles", h1))
     _add_figure(
         story,
-        FIGURES_DIR / "day8_ols_diagnostics.png",
+        FIGURES_DIR / "phase4_ols_diagnostics.png",
         "Figure 4: OLS Linear Regression failures — predictions violate [0, 1] bounds, residuals form heteroscedastic bands, and extreme incomes shift slopes.",
         max_height_cm=6.8,
     )
@@ -229,7 +229,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Spacer(1, 0.2 * cm))
     _add_figure(
         story,
-        FIGURES_DIR / "day9_l2_shrinkage_and_lasso.png",
+        FIGURES_DIR / "phase4_l2_shrinkage_and_lasso.png",
         "Figure 5: L2 shrinkage curve (||w||_2 shrinks smoothly as C drops) and calibration impact (class weighting / RUS raise Log-Loss).",
         max_height_cm=6.5,
     )
@@ -260,7 +260,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Spacer(1, 0.25 * cm))
     _add_figure(
         story,
-        FIGURES_DIR / "day11_roc_pr_curves.png",
+        FIGURES_DIR / "phase5_roc_pr_curves.png",
         "Figure 6: Combined held-out test ROC and Precision-Recall curves across Logistic Regression and Tree ensembles.",
         max_height_cm=7.0,
     )
@@ -269,7 +269,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Paragraph("5.1 Odds Ratios (Winning L2 Logistic Regression) & Error Analysis", h2))
     _add_figure(
         story,
-        FIGURES_DIR / "day11_odds_ratios.png",
+        FIGURES_DIR / "phase5_odds_ratios.png",
         "Figure 7: Top Odds Ratios (exp(beta)) from L2 Logistic Regression — values >1 increase default odds, values <1 protect against default.",
         max_height_cm=7.2,
     )
@@ -281,7 +281,7 @@ def build_consolidated_pdf_report() -> Path:
     story.append(Spacer(1, 0.2 * cm))
     _add_figure(
         story,
-        FIGURES_DIR / "day11_error_analysis_cm.png",
+        FIGURES_DIR / "phase5_error_analysis_cm.png",
         "Figure 8: Test confusion matrix of the winning model (LightGBM) at its validation-tuned threshold.",
         max_height_cm=5.8,
     )
@@ -300,7 +300,7 @@ def build_viva_slides_pdf() -> Path:
         str(out_path), pagesize=page_size, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.4 * cm, bottomMargin=1.2 * cm
     )
 
-    leaderboard_df = pd.read_csv(REPORTS_DIR / "week2_leaderboard.csv")
+    leaderboard_df = pd.read_csv(REPORTS_DIR / "phase5_leaderboard.csv")
     best_row = leaderboard_df.iloc[0]
 
     s_title = ParagraphStyle("SlideTitle", fontName="Helvetica-Bold", fontSize=22, textColor=colors.HexColor("#1b365d"), spaceAfter=10)
@@ -324,7 +324,7 @@ def build_viva_slides_pdf() -> Path:
     story.append(Paragraph("• Goal: Predict payment difficulties (<b>TARGET = 1</b>: 8.07%) vs. on-time repayment (<b>TARGET = 0</b>: 91.93%).", s_body))
     story.append(Paragraph("• Why Accuracy Fails: Predicting 0 for everyone gets <b>91.93% accuracy</b> but catches <b>0%</b> of defaults (ROC-AUC = 0.50).", s_body))
     story.append(Paragraph("• Evaluation Metrics: ROC-AUC (primary), Precision/Recall/F1 at 0.50 & tuned thresholds, Log-Loss & Brier Score.", s_body))
-    _add_figure(story, FIGURES_DIR / "day5_target_imbalance.png", "Target imbalance across 215,257 training applications.", max_width_cm=14.0, max_height_cm=6.8)
+    _add_figure(story, FIGURES_DIR / "phase2_target_imbalance.png", "Target imbalance across 215,257 training applications.", max_width_cm=14.0, max_height_cm=6.8)
     story.append(PageBreak())
 
     # Slide 3: Cleaning & Anti-Leakage
@@ -337,7 +337,7 @@ def build_viva_slides_pdf() -> Path:
 
     # Slide 4: EDA & Statistical Tests
     story.append(Paragraph("3. Phase 2: Key Risk Drivers (EDA & Effect Sizes)", s_title))
-    _add_figure(story, FIGURES_DIR / "day5_continuous_kde_grid.png", "EXT_SOURCE_2/3, Age, and Years Employed strongly separate defaulters from safe borrowers.", max_width_cm=22.0, max_height_cm=10.5)
+    _add_figure(story, FIGURES_DIR / "phase2_continuous_kde_grid.png", "EXT_SOURCE_2/3, Age, and Years Employed strongly separate defaulters from safe borrowers.", max_width_cm=22.0, max_height_cm=10.5)
     story.append(PageBreak())
 
     # Slide 5: Feature Engineering & ColumnTransformer
@@ -349,12 +349,12 @@ def build_viva_slides_pdf() -> Path:
 
     # Slide 6: Why OLS Fails
     story.append(Paragraph("5. Phase 4: Why OLS Linear Regression Fails", s_title))
-    _add_figure(story, FIGURES_DIR / "day8_ols_diagnostics.png", "Out-of-range predictions (<0 or >1), heteroscedastic two-band residuals, and outlier sensitivity.", max_width_cm=23.0, max_height_cm=10.5)
+    _add_figure(story, FIGURES_DIR / "phase4_ols_diagnostics.png", "Out-of-range predictions (<0 or >1), heteroscedastic two-band residuals, and outlier sensitivity.", max_width_cm=23.0, max_height_cm=10.5)
     story.append(PageBreak())
 
     # Slide 7: Logistic Suite & Tree Ensembles
     story.append(Paragraph("6. Phase 4: Logistic Regression Suite & Tree Models", s_title))
-    _add_figure(story, FIGURES_DIR / "day9_l2_shrinkage_and_lasso.png", "L2 Ridge shrinks ||w||_2; L1 Lasso zeros redundant features; class_weight/RUS inflate Log-Loss.", max_width_cm=22.5, max_height_cm=10.0)
+    _add_figure(story, FIGURES_DIR / "phase4_l2_shrinkage_and_lasso.png", "L2 Ridge shrinks ||w||_2; L1 Lasso zeros redundant features; class_weight/RUS inflate Log-Loss.", max_width_cm=22.5, max_height_cm=10.0)
     story.append(PageBreak())
 
     # Slide 8: Final Leaderboard & Curves
@@ -366,12 +366,12 @@ def build_viva_slides_pdf() -> Path:
             s_sub,
         )
     )
-    _add_figure(story, FIGURES_DIR / "day11_roc_pr_curves.png", "Test ROC and Precision-Recall curves across all model families.", max_width_cm=22.0, max_height_cm=9.5)
+    _add_figure(story, FIGURES_DIR / "phase5_roc_pr_curves.png", "Test ROC and Precision-Recall curves across all model families.", max_width_cm=22.0, max_height_cm=9.5)
     story.append(PageBreak())
 
     # Slide 9: Odds Ratios & Error Analysis
     story.append(Paragraph("8. Explainability: Odds Ratios & Error Analysis", s_title))
-    _add_figure(story, FIGURES_DIR / "day11_odds_ratios.png", "Winning L2 Logistic Regression Odds Ratios (exp(beta)) and test error drivers.", max_width_cm=21.0, max_height_cm=9.8)
+    _add_figure(story, FIGURES_DIR / "phase5_odds_ratios.png", "Winning L2 Logistic Regression Odds Ratios (exp(beta)) and test error drivers.", max_width_cm=21.0, max_height_cm=9.8)
     story.append(PageBreak())
 
     # Slide 10: Takeaways & Viva Readiness

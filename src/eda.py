@@ -1,4 +1,4 @@
-"""Day 5-6 EDA statistical tests with effect sizes and publication-ready chart helpers."""
+"""Phase 2: EDA statistical tests with effect sizes and risk profiling helpers."""
 
 from __future__ import annotations
 

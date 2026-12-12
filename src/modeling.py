@@ -1,4 +1,4 @@
-"""Week 2 modeling suite: OLS diagnostic, Logistic Regression suite, Tree & LightGBM CV."""
+"""Phase 4 modeling suite: OLS diagnostic, Logistic Regression suite, Tree & LightGBM CV."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def run_ols_diagnostic(
     X_val: pd.DataFrame,
     y_val: pd.Series,
 ) -> dict[str, Any]:
-    """Run Day 8 OLS Linear Regression experiment demonstrating 3 fundamental failures."""
+    """Run Phase 4 OLS Linear Regression experiment demonstrating 3 fundamental failures."""
     # Build a pipeline WITHOUT outlier capping for the raw-outlier vs filtered comparison
     raw_pipe = build_preprocessing_pipeline(X_train, random_state=RANDOM_STATE)
     raw_pipe.set_params(cleaner__cap_quantile=1.0)
@@ -181,7 +181,7 @@ def tune_l2_regularization(
 
 
 def get_model_specs(best_l2_c: float = 0.01, random_state: int = RANDOM_STATE) -> list[ModelSpec]:
-    """Return the full Week 2 model comparison suite (Day 9 + Day 10)."""
+    """Return the full Phase 4 binary classification model suite."""
     return [
         ModelSpec(
             name="LogReg (Vanilla MLE, C=1e6)",

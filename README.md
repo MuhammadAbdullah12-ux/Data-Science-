@@ -33,32 +33,29 @@ Binary classification project estimating the probability that a loan applicant w
    - `data/application_test.csv` (expected shape: `48,744 x 121`)
    - `data/HomeCredit_columns_description.csv` (column dictionary, if provided)
 
-4. **Verify Day 1 setup and data shapes**:
+4. **Verify dataset schemas (`Phase 1`)**:
    ```powershell
    python -m src.data_loader
    ```
 
-5. **Run Week 1 cleaning, stratified 70/15/15 split, and pipeline verification**:
+5. **Run cleaning, stratified 70/15/15 split, and pipeline verification (`Phases 1 & 3`)**:
    ```powershell
    python -m src.cleaning
    python -m src.features
    ```
 
-6. **Run Week 2 modeling, 5-fold CV, validation threshold tuning & test evaluation**:
+6. **Run full 5-fold CV, validation threshold tuning, test evaluation & report generation (`Phases 4–6`)**:
    ```powershell
    python -m src.evaluation
    python src/build_report.py
    ```
 
-7. **Notebooks (Run in Order)**:
-   - `notebooks/01_day1_setup_and_load.ipynb` — Dataset loading, shape verification, and column dictionary
-   - `notebooks/02_day2_3_4_audit_split_clean.ipynb` — Missingness taxonomy (MCAR/MAR/Structural), anomaly fixes, 70/15/15 stratified split, and train-only cleaning
-   - `notebooks/03_day5_6_eda_and_stats.ipynb` — Imbalance analysis, KDEs, categorical default rates, correlations, Chi-Square (Cramér's V), and Mann-Whitney U (rank-biserial $r$)
-   - `notebooks/04_day7_features_and_pipeline.ipynb` — Domain feature engineering and leak-free `ColumnTransformer` (`RobustScaler`, `OneHotEncoder`, in-fold `TargetEncoder`)
-   - `notebooks/05_day8_linear_regression_failure.ipynb` — OLS Linear Regression diagnostic (out-of-range predictions, heteroscedastic residuals, outlier sensitivity)
-   - `notebooks/06_day9_logistic_regression_suite.ipynb` — Vanilla, L2 Ridge tuning (`C=1.0`), L1 Lasso sparsity (`71` zeroed features), class weights & `RandomUnderSampler`
-   - `notebooks/07_day10_tree_and_boosting_models.ipynb` — Decision Tree, Random Forest, and LightGBM 5-fold Stratified CV
-   - `notebooks/08_day11_evaluation_explainability.ipynb` — Validation threshold tuning, single-pass test evaluation, ROC/PR curves, Odds Ratios & Error Analysis
+7. **Notebooks (Organized by Project Lifecycle Phase)**:
+   - `notebooks/01_phase1_data_cleaning.ipynb` — Dataset loading, shape verification, column dictionary, missingness taxonomy (MCAR/MAR/Structural), anomaly fixes, 70/15/15 stratified split, and train-only cleaning
+   - `notebooks/02_phase2_eda_and_statistics.ipynb` — Target imbalance analysis, KDEs, categorical default rates with counts, correlation heatmap, Chi-Square (Cramér's $V$), and Mann-Whitney U (rank-biserial $r$)
+   - `notebooks/03_phase3_feature_engineering.ipynb` — Domain feature engineering and leak-free `ColumnTransformer` (`RobustScaler`, `OneHotEncoder`, in-fold `TargetEncoder`)
+   - `notebooks/04_phase4_binary_classification_modeling.ipynb` — OLS failure diagnostic, Vanilla/L2/L1 Logistic Regression, class weights vs. `RandomUnderSampler`, Decision Tree, Random Forest & LightGBM 5-fold Stratified CV
+   - `notebooks/05_phase5_evaluation_and_explainability.ipynb` — Validation threshold tuning, single-pass test evaluation, ROC/PR curves, Odds Ratios & Error Analysis
 
 ## Deliverables
 

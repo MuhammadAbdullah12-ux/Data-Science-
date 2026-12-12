@@ -1,4 +1,4 @@
-"""Day 1 data loading and schema verification helpers."""
+"""Dataset loading, schema verification, and column dictionary helpers (Phase 1)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def load_application_data(
     test_path: Path = TEST_PATH,
     verify_shapes: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load application_train.csv and application_test.csv and verify Day 1 expectations."""
+    """Load application_train.csv and application_test.csv and verify expected shapes."""
     _ensure_exists(train_path)
     _ensure_exists(test_path)
 
@@ -124,7 +124,7 @@ def summarize_column_groups(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    """Run Day 1 dataset checks from the command line."""
+    """Run dataset schema checks from the command line."""
     train_df, test_df = load_application_data(verify_shapes=True)
 
     print(f"application_train shape: {train_df.shape[0]:,} x {train_df.shape[1]}")

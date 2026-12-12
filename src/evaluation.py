@@ -1,4 +1,4 @@
-"""Day 11 threshold tuning on validation, single-pass test evaluation, odds ratios & error analysis."""
+"""Phase 5: threshold tuning on validation, single-pass test evaluation, odds ratios & error analysis."""
 
 from __future__ import annotations
 
@@ -214,8 +214,8 @@ def fit_tune_and_evaluate(
     }
 
 
-def run_full_week2_experiments() -> dict[str, Any]:
-    """Run all Week 2 modeling and evaluation experiments and save report tables."""
+def run_full_evaluation_pipeline() -> dict[str, Any]:
+    """Run Phase 4-5 modeling and evaluation experiments and save report tables."""
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     X_train, y_train, X_val, y_val, X_test, y_test = load_splits()
 
@@ -245,11 +245,11 @@ def run_full_week2_experiments() -> dict[str, Any]:
         X_test, y_test, eval_out["test_probas"][best_model_name], threshold=best_threshold
     )
 
-    l2_tuning_df.to_csv(REPORTS_DIR / "day9_l2_tuning.csv", index=False)
-    cv_summary_df.to_csv(REPORTS_DIR / "week2_cv_summary.csv", index=False)
-    eval_out["leaderboard"].to_csv(REPORTS_DIR / "week2_leaderboard.csv", index=False)
-    odds_df.to_csv(REPORTS_DIR / "day11_odds_ratios.csv", index=False)
-    error_profile_df.to_csv(REPORTS_DIR / "day11_error_analysis.csv", index=False)
+    l2_tuning_df.to_csv(REPORTS_DIR / "phase4_l2_tuning.csv", index=False)
+    cv_summary_df.to_csv(REPORTS_DIR / "phase4_cv_summary.csv", index=False)
+    eval_out["leaderboard"].to_csv(REPORTS_DIR / "phase5_leaderboard.csv", index=False)
+    odds_df.to_csv(REPORTS_DIR / "phase5_odds_ratios.csv", index=False)
+    error_profile_df.to_csv(REPORTS_DIR / "phase5_error_analysis.csv", index=False)
 
     return {
         "ols_summary": ols_summary,
@@ -266,7 +266,7 @@ def run_full_week2_experiments() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    out = run_full_week2_experiments()
+    out = run_full_evaluation_pipeline()
     print("Best L2 C:", out["best_l2_c"])
     print("\n=== Final Model Leaderboard ===")
     print(out["eval_out"]["leaderboard"].to_string(index=False))

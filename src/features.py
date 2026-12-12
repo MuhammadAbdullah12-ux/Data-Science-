@@ -1,4 +1,4 @@
-"""Day 7 domain feature engineering and leak-free preprocessing pipeline."""
+"""Phase 3: domain feature engineering and leak-free preprocessing pipeline."""
 
 from __future__ import annotations
 

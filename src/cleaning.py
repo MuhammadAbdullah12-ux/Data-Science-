@@ -1,4 +1,4 @@
-"""Day 2-4 data auditing, structural fixes, stratified splitting, and leak-free cleaning."""
+"""Phase 1: data auditing, structural fixes, stratified splitting, and leak-free cleaning."""
 
 from __future__ import annotations
 
@@ -286,7 +286,7 @@ class DataCleaner(BaseEstimator, TransformerMixin):
 
 
 def run_cleaning_and_split(save_outputs: bool = True) -> dict[str, pd.DataFrame]:
-    """Execute Days 2-4 pipeline: audit, structural fixes, 70/15/15 split, train-only clean."""
+    """Execute Phase 1 pipeline: audit, structural fixes, 70/15/15 split, train-only clean."""
     raw_train, _ = load_application_data(verify_shapes=True)
     audit_df = audit_missingness(raw_train)
 
